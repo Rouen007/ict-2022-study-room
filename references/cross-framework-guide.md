@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | ICT 2022 | `courseData.json`、[lesson-evidence.json](lesson-evidence.json) | 按具体集数和已核读片段引用，不默认37集全部核验。 |
 | 2C | `/Users/rouen/Documents/trading-notes/methodology/2C_trading_system/` | 已定位方法稿、题库与两段视频的本地TXT／JSON转写及关键帧；本轮整理未逐段核读全部材料，不据此重申“最新”或全部verified。 |
-| Junkman | [专用模型入口](/Users/rouen/.agents/skills/garbage-teacher-operator/SKILL.md)及其当前指南 | 本项目里的地图、三层剧本、B/T/E/S术语是对照整理。引用老师规则前需核对专用指南及对应消息／原图；不能反向把本项目草稿写成老师原话。 |
+| Junkman | [专用模型入口](/Users/rouen/.agents/skills/garbage-teacher-operator/SKILL.md)及其当前指南 | 本项目里的地图、三层剧本、B/T/E/S术语是对照整理。引用老师规则前需核对专用指南及对应消息／原图；不能反向把本项目草稿写成老师原话。11-26 新增核读材料（均在 `/Users/rouen/GarbageTeacherStudy/lesson-notes/`）：①《通用入场模型》11页中文示意图集（`ict-entry-atlas-20261126.md` + `ict-models-encyclopedia.pdf`：先锁第2页扫点后MSS回踩、第5页FVG两路径与IFVG/CISD双向独立确认、第10页4H目标+5m内部扫点+1m确认三层分工；第7页宏窗「必触发」与第10页15秒快进缺验证样本，留后层）；②《SPX/ES日内V型反转与时空统计图解手册》8页PDF及本机60天三轮复盘（`spx-es-v-reversal-manual-20261126.md`：反穿开盘价后5m回踩收线与`≤10% R`浅踩影线分开记；18次回踩收回中13次在确认前已触及`0.65×L`目标，确认时目标已碰过须扣减剩余空间或放弃；11:30为早盘V型时间止损线）；③ 老师10,042条发言四轮入场回测与14项说法总表（`teacher-entry-backtest-20261125.md`：早盘20m窄箱体首次出箱+NQ/ES同步有统计优势62%/+0.25R，全天任意时段SMT背离仅31–45%只作提示不单独触发）。12-25 补齐核读：④ 11-28《日内交易四维微观结构体系》（`8767ec5ea4d8cc6b.pdf`，5页，归档见 [forum-deep-dive-2026-12-25.md](/Users/rouen/.agents/skills/garbage-teacher-operator/references/forum-deep-dive-2026-12-25.md)）：明确 `AMT（空间价值）→ GEX（波动开关）→ ICT（时间窗与流动池）→ Order Flow（POI 微观扳机）` 为**串行过滤链**而非五路同时投票，附 5 组物理等价词典（LVN≈负GEX≈FVG、Failed Auction≈墙拒≈Sweep+MSS/CISD+iFVG、Poor H/L≈King/Pin≈EQH/L 等）与 3 条铁律（戒五路共振强迫症、GEX 不预测方向、不在区间中部无人区盯订单流）；并列索引 `ICT_2022_2026_Models_Encyclopedia.pdf` 全 10 模型图鉴。 |
 
 2C本地可定位的新增视频转写：
 
