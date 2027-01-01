@@ -1545,3 +1545,8 @@ textarea {
 .tc-lesson img { display: block; width: 100%; max-width: 650px; height: auto; margin: 10px 0; }
 .tc-lesson a { color: var(--green); text-decoration: underline; }
 .tc-lesson summary { cursor: pointer; color: var(--green); font-weight: 600; }
+
+.tc-response { display: block; width: 100%; margin: 6px 0 10px; }
+.tc-reveal { padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--green); background: var(--green-soft); cursor: pointer; }
+.tc-reveal:disabled { opacity: .55; cursor: default; }
+.tc-answer { margin-top: 12px; }

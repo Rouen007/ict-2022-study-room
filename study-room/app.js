@@ -2003,20 +2003,16 @@ async function checkGitHubSync(isManual = false) {
     remote: null, error: null, simulated: false };
   updateSyncUI();
   try {
-    if (!/^[0-9a-f]{40}$/.test(local.commitFullSha || '')) throw Error('构建来源版本未知，无法比较');
     const baseURL = 'https://api.github.com/repos/Rouen007/ict-2022-study-room';
     const remote = await fetchSyncJSON(`${baseURL}/commits/main`);
-    if (!/^[0-9a-f]{40}$/.test(remote.sha || '')) throw Error('远程提交格式无效');
+    if (!/^[0-9a-f]{40}$/.test(remote.sha || '') || !/^[0-9a-f]{40}$/.test(remote.commit?.tree?.sha || ''))
+      throw Error('远程提交或目录格式无效');
     syncStatusState.remote = { sha: remote.sha.slice(0, 7), fullSha: remote.sha,
       date: remote.commit?.committer?.date, msg: (remote.commit?.message || '').split('\n')[0] };
-    if (local.commitFullSha === remote.sha) {
-      if (local.dirty) syncStatusState.error = '源码基准相同，但此构建包含本地修改；尚未证明内容与远程一致。';
-    } else {
-      const comparison = await fetchSyncJSON(`${baseURL}/compare/${local.commitFullSha}...${remote.sha}`);
-      if (comparison.status === 'ahead') syncStatusState.isBehind = true;
-      else if (comparison.status === 'behind') syncStatusState.error = '本地源码基准领先远程；不要自动拉取或覆盖。';
-      else if (comparison.status === 'diverged') syncStatusState.error = '本地与远程已分叉，需要核对差异。';
-      else syncStatusState.error = '提交不同，祖先关系未确认。';
+    const tree = await fetchSyncJSON(`${baseURL}/git/trees/${remote.commit.tree.sha}?recursive=1`);
+    const result = window.StudySync.compare(window.STUDY_SOURCE_MANIFEST, tree);
+    if (!result.match) {
+      syncStatusState.error = `学习室资源与 GitHub main 不一致（${result.changed.length} 项缺失或变化，${result.added.length} 项远程新增）。请核对本地修改与远程更新。`;
     }
   } catch (error) { syncStatusState.error = '同步状态未确认：' + error.message; }
   finally {
@@ -2122,7 +2118,7 @@ function renderSyncModalDetails() {
     if (titleEl) titleEl.textContent = '正在检测 GitHub 仓库同步状态…';
     if (subEl) subEl.textContent = '正在连接 api.github.com 查询最新提交…';
     if (noticeBox) noticeBox.className = 'sync-notice-box';
-    if (noticeDesc) noticeDesc.textContent = '正在对比本地 Commit 与 GitHub main 分支最新记录…';
+    if (noticeDesc) noticeDesc.textContent = '正在比较学习室资源与 GitHub main 的内容指纹…';
     if (cmdCard) cmdCard.style.display = 'none';
     if (remoteCard) remoteCard.className = 'sync-compare-card remote';
     if (remoteBadge) { remoteBadge.className = 'card-status-badge'; remoteBadge.textContent = '检测中'; }
@@ -2149,9 +2145,9 @@ function renderSyncModalDetails() {
     // GREEN LATEST
     if (iconEl) iconEl.textContent = '🟢';
     if (titleEl) titleEl.textContent = '本地数据已是最新';
-    if (subEl) subEl.textContent = '构建源码基准与 GitHub main 相同';
+    if (subEl) subEl.textContent = '学习室资源与 GitHub main 相同';
     if (noticeBox) noticeBox.className = 'sync-notice-box';
-    if (noticeDesc) noticeDesc.innerHTML = `<strong>✅ 状态良好</strong>：构建源码基准与 GitHub main 相同；课程证据核验状态请以每课标记为准。`;
+    if (noticeDesc) noticeDesc.innerHTML = `<strong>✅ 状态良好</strong>：学习室资源与 GitHub main 相同；课程证据核验状态请以每课标记为准。`;
     if (cmdCard) cmdCard.style.display = 'none';
     if (remoteCard) remoteCard.className = 'sync-compare-card remote';
     if (remoteBadge) { remoteBadge.className = 'card-status-badge badge-latest'; remoteBadge.textContent = '与远程一致'; }

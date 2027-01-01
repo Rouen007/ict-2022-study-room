@@ -15,6 +15,9 @@ class LessonParser(HTMLParser):
         self.links = []
         self.images = []
         self.questions = 0
+        self.responses = 0
+        self.reveals = 0
+        self.hidden_answers = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -28,6 +31,12 @@ class LessonParser(HTMLParser):
             self.images.append(attrs.get('src', ''))
         elif tag == 'details':
             self.questions += 1
+        elif tag == 'textarea' and 'tc-response' in attrs.get('class', ''):
+            self.responses += 1
+        elif tag == 'button' and 'tc-reveal' in attrs.get('class', '') and 'disabled' in attrs:
+            self.reveals += 1
+        elif tag == 'div' and 'tc-answer' in attrs.get('class', '') and 'hidden' in attrs:
+            self.hidden_answers += 1
 
     def handle_endtag(self, tag):
         if tag == 'section' and self.in_lessons:
@@ -41,7 +50,9 @@ class VideoLessonsTest(unittest.TestCase):
         sources = [parse_qs(urlparse(link).query) for link in parser.links]
         self.assertEqual({q['v'][0] for q in sources}, {'JHR-gBczBbA', '3iQAbVAQR70', 'GecHuAtf4rg'})
         self.assertTrue(all(q.get('t', [''])[0].endswith('s') for q in sources))
-        self.assertEqual(parser.questions, 3)
+        self.assertEqual(parser.responses, 3)
+        self.assertEqual(parser.reveals, 3)
+        self.assertEqual(parser.hidden_answers, 3)
         self.assertEqual(len(parser.images), 3)
         for image in parser.images:
             svg = ElementTree.parse(ROOT / 'study-room' / image)

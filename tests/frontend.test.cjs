@@ -131,14 +131,24 @@ function sample(note,updatedAt='2026-10-25T00:00:00Z') {
   assert.equal(await t.run('flushNativeNotebook()'),true);
   assert.equal(t.run('notebookDirty'),false);
   assert.equal(JSON.parse(t.files.get('ict2022.native.v2:test')).notebook.summaryNote,'two');
-  // Different commits with older timestamps still require an ancestry comparison.
+  // Resource equality is independent of the old build commit.
   t=setup();
-  t.run('updateSyncUI = () => {}; window.ANG_VERSION={commitFullSha:"'+ 'a'.repeat(40)+'",commitSha:"aaaaaaa",dirty:false}');
+  t.run('updateSyncUI = () => {}; window.ANG_VERSION={commitFullSha:"'+'a'.repeat(40)+'",dirty:false}');
+  const helpers={window:t.window};
+  vm.createContext(helpers);
+  for(const file of ['source-manifest.js','study-sync.js']) vm.runInContext(fs.readFileSync(path.join(root,'study-room',file),'utf8'),helpers);
+  const files=t.window.STUDY_SOURCE_MANIFEST.files;
+  const tree={truncated:false,tree:Object.entries(files).map(([p,sha])=>({path:'study-room/'+p,type:'blob',sha}))};
   const urls=[];
-  t.context.fetch=async url=>{urls.push(url);return {ok:true,json:async()=>url.includes('/compare/')?{status:'diverged'}:{sha:'b'.repeat(40),commit:{committer:{date:'1999-01-01'},message:'other'}}};};
+  t.context.fetch=async url=>{urls.push(url);return {ok:true,json:async()=>url.includes('/git/trees/')?tree:{sha:'b'.repeat(40),commit:{tree:{sha:'c'.repeat(40)},committer:{date:'1999-01-01'},message:'other'}}};};
   await t.run('checkGitHubSync()');
   assert.equal(urls.length,2);
-  assert.equal(t.run('syncStatusState.isBehind'),false);
-  assert.ok(t.run('syncStatusState.error').includes('分叉'));
-  console.log('Frontend regression checks passed: load/cache/conflict, save ACK ordering, invalid risk, links, Git ancestry.');
+  assert.equal(t.run('syncStatusState.error'),null);
+  tree.tree[0].sha='d'.repeat(40);
+  await t.run('checkGitHubSync()');
+  assert.ok(t.run('syncStatusState.error').includes('不一致'));
+  tree.truncated=true;
+  await t.run('checkGitHubSync()');
+  assert.ok(t.run('syncStatusState.error').includes('不完整'));
+  console.log('Frontend regression checks passed: load/cache/conflict, save ACK ordering, invalid risk, links, resource synchronization.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

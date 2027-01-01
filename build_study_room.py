@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+from study_manifest import write_manifest
 from transcript_io import validate_evidence_claims
 from framework_extensions import compile_extensions, extension_markdown
 
@@ -137,6 +138,7 @@ def main():
                'version.json':json.dumps(version,ensure_ascii=False,indent=2)+'\n'}
     # Validate all content before publishing any generated asset. No notebook or video writes.
     for name, content in outputs.items(): atomic_write(STUDY_DIR/name,content)
+    write_manifest(STUDY_DIR)
     atomic_write(BASE_DIR/'references/framework.md', framework_markdown(framework))
     print(f'Built 37 lessons; {version["imageCount"]} frames; {distill["coverage"]["partiallyChecked"]} lessons with checked transcript excerpts')
 

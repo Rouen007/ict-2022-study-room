@@ -33,7 +33,8 @@ else
   done
   iconutil -c icns "$ICONSET" -o "$RESOURCES/Study.icns"
 fi
-for file in index.html style.css distill.css distill-data.js distill.js course.js library-data.js app.js version.js version.json; do
+python3 "$ROOT/../study_manifest.py"
+for file in study-sync.js source-manifest.js index.html style.css distill.css distill-data.js distill.js course.js library-data.js app.js version.js version.json; do
   cp "$ROOT/$file" "$RESOURCES/$file"
 done
 ditto "$ROOT/lesson-assets" "$RESOURCES/lesson-assets"
