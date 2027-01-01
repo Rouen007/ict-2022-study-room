@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="title desc">
+<title id="title">扫过前高与突破延续</title><desc id="desc">合成价格路径对比。左侧越过前高后收回，右侧越过前高后继续向上。</desc>
+<rect width="760" height="310" rx="16" fill="#10231f"/>
+<g font-family="Arial, PingFang SC, sans-serif" fill="#e6f1ed">
+<text x="24" y="32" font-size="19" font-weight="bold">合成读图 · 同一前高，两种后续</text>
+<g font-size="16" fill="#a8d7c7"><text x="28" y="68">越界后收回</text><text x="402" y="68">收在外侧并延续</text></g>
+<path d="M380 52V273" stroke="#345149"/>
+<g stroke="#e4b85b" stroke-dasharray="6 4"><path d="M28 136H350 M402 136H732"/></g>
+<g fill="#f2cb76" font-size="14"><text x="28" y="128">前高</text><text x="402" y="128">前高</text></g>
+<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 235L70 193 104 210 142 136 175 181 210 101 241 175 274 191 315 223" stroke="#f18e83"/>
+<path d="M406 235L444 193 478 210 516 136 549 181 584 104 617 111 650 84 695 61 727 75" stroke="#73d7aa"/>
+</g>
+<g fill="#e6f1ed" font-size="13"><text x="28" y="290">收回提供反转候选，结构仍待确认</text><text x="402" y="290">站在外侧提供延续候选，后续仍可失败</text></g>
+</g></svg>

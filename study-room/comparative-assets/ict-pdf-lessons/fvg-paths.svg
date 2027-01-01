@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+<title id="title">FVG 形成与两种回访路径</title>
+<desc id="desc">合成示意。前三根蜡烛形成 102 到 104 的看涨缺口。回踩收回与收盘穿越后反测分别展示。</desc>
+<rect width="900" height="360" rx="16" fill="#10231f"/>
+<g font-family="Arial, PingFang SC, sans-serif" fill="#e6f1ed">
+<text x="24" y="32" font-size="19" font-weight="bold">合成读图 · 先形成，再观察回访</text>
+<g font-size="16" fill="#a8d7c7"><text x="30" y="68">① 三根形成</text><text x="328" y="68">② 回踩后收回</text><text x="625" y="68">③ 收穿后反测</text></g>
+<g stroke="#345149" stroke-width="1"><path d="M30 110H286 M30 160H286 M30 210H286 M30 260H286 M328 110H584 M328 160H584 M328 210H584 M328 260H584 M625 110H881 M625 160H881 M625 210H881 M625 260H881"/><path d="M307 55V304 M604 55V304"/></g>
+<g fill="#e4b85b" opacity=".23"><rect x="30" y="145" width="256" height="50"/><rect x="328" y="145" width="256" height="50"/><rect x="625" y="145" width="256" height="50"/></g>
+<g stroke="#e4b85b" stroke-dasharray="5 4"><path d="M30 145H286 M30 195H286 M328 145H584 M328 195H584 M625 145H881 M625 195H881"/></g>
+<g stroke-width="2">
+<g stroke="#73d7aa" fill="#73d7aa"><path d="M70 195V258 M124 116V222 M178 101V145"/><rect x="61" y="216" width="18" height="28"/><rect x="115" y="131" width="18" height="76"/><rect x="169" y="108" width="18" height="25"/></g>
+<g stroke="#73d7aa" fill="#73d7aa"><path d="M360 195V258 M400 116V222 M440 101V145 M480 121V203 M520 101V176"/><rect x="351" y="216" width="18" height="28"/><rect x="391" y="131" width="18" height="76"/><rect x="431" y="108" width="18" height="25"/><rect x="511" y="110" width="18" height="45"/></g>
+<g stroke="#f18e83" fill="#f18e83"><rect x="471" y="135" width="18" height="40"/><path d="M670 195V258 M710 116V222 M750 101V145" stroke="#73d7aa"/><rect x="661" y="216" width="18" height="28" fill="#73d7aa" stroke="#73d7aa"/><rect x="701" y="131" width="18" height="76" fill="#73d7aa" stroke="#73d7aa"/><rect x="741" y="108" width="18" height="25" fill="#73d7aa" stroke="#73d7aa"/><path d="M790 125V241 M830 165V244 M870 202V276"/><rect x="781" y="133" width="18" height="90"/><rect x="821" y="183" width="18" height="48"/><rect x="861" y="215" width="18" height="45"/></g>
+</g>
+<g font-size="14" fill="#f2cb76"><text x="34" y="141">104</text><text x="34" y="190">102</text><text x="201" y="174">缺口</text><text x="536" y="174">回踩</text><text x="800" y="288">收穿后回测</text></g>
+<g font-size="13" fill="#a8d7c7"><text x="30" y="322">第 3 根完成后才能标区间</text><text x="328" y="322">触及与收盘分开记录</text><text x="625" y="322">翻转与反测分别确认</text></g>
+</g></svg>
