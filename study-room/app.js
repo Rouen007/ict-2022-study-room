@@ -2004,7 +2004,7 @@ async function checkGitHubSync(isManual = false) {
   updateSyncUI();
   try {
     const baseURL = 'https://api.github.com/repos/Rouen007/ict-2022-study-room';
-    const remote = await fetchSyncJSON(`${baseURL}/commits/main`);
+    const remote = await fetchSyncJSON(`${baseURL}/commits/main?studySync=${Date.now()}`);
     if (!/^[0-9a-f]{40}$/.test(remote.sha || '') || !/^[0-9a-f]{40}$/.test(remote.commit?.tree?.sha || ''))
       throw Error('远程提交或目录格式无效');
     syncStatusState.remote = { sha: remote.sha.slice(0, 7), fullSha: remote.sha,

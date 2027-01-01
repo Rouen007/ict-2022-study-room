@@ -143,6 +143,7 @@ function sample(note,updatedAt='2026-10-25T00:00:00Z') {
   t.context.fetch=async url=>{urls.push(url);return {ok:true,json:async()=>url.includes('/git/trees/')?tree:{sha:'b'.repeat(40),commit:{tree:{sha:'c'.repeat(40)},committer:{date:'1999-01-01'},message:'other'}}};};
   await t.run('checkGitHubSync()');
   assert.equal(urls.length,2);
+  assert.ok(urls[0].includes('/commits/main?studySync='));
   assert.equal(t.run('syncStatusState.error'),null);
   tree.tree[0].sha='d'.repeat(40);
   await t.run('checkGitHubSync()');
