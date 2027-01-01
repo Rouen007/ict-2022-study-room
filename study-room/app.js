@@ -1169,11 +1169,11 @@ function renderComparativePerspectives() {
     latestEl.innerHTML = `
       <div style="background:#eef6fc;border:1px solid #b8daff;border-radius:8px;padding:14px 18px;margin-bottom:18px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <h4 style="margin:0;font-size:1.02rem;color:#004085;">📡 2026-09 至 2026-10 最新 YouTube 原版视频研读提取</h4>
-          <span style="font-size:0.75rem;background:#cce5ff;color:#004085;font-weight:700;padding:2px 8px;border-radius:4px;">faster_whisper 逐字转写核验</span>
+          <h4 style="margin:0;font-size:1.02rem;color:#004085;">📡 2026-09 至 2026-10 视频研读旧版</h4>
+          <span style="font-size:0.75rem;background:#cce5ff;color:#004085;font-weight:700;padding:2px 8px;border-radius:4px;">本地转写整理</span>
         </div>
         <p style="margin:0;font-size:0.86rem;color:#1e355b;line-height:1.5;">
-          从 2C Trading 官方最新实盘视频《实盘中如何快速找到支撑阻力》（2026-09-07 · <code>4zkG0jdEsy8</code>）与最新实盘复盘《随缘更新》（2026-10-21 · <code>zDCnoIImHHM</code>）中提取出的四大实战演进法则：
+          从 2C Trading 视频《实盘中如何快速找到支撑阻力》（2026-09-07 · <code>4zkG0jdEsy8</code>）与《随缘更新》（2026-10-21 · <code>zDCnoIImHHM</code>）整理的旧版教学摘要。
         </p>
       </div>
 
@@ -1203,7 +1203,7 @@ function renderComparativePerspectives() {
         </div>
       </div>
 
-      <h4 style="margin:16px 0 10px;font-size:1rem;color:#2d3748;">最新原版 720p 关键帧图解（2026-09 至 2026-10 实盘截图）</h4>
+      <h4 style="margin:16px 0 10px;font-size:1rem;color:#2d3748;">2026-09 至 2026-10 关键帧图解</h4>
       <div class="comp-frame-grid">
         <div class="comp-frame-card">
           <img src="comparative-assets/2c/4zkG0jdEsy8_08m.jpg" alt="被套空头反转支撑" loading="lazy" />
